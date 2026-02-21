@@ -258,9 +258,28 @@ a:hover {
     text-decoration: none;
 }
 
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
 .btn-small {
     padding: var(--spacing-sm) var(--spacing-lg);
     font-size: 0.875rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 /* =============================================

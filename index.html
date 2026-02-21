@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio - Erfahren Sie mehr über meine Fähigkeiten und Projekte">
-    <meta name="keywords" content="Portfolio, Entwicklung, Web, Projekte">
+    <meta name="description" content="Portfolio Dominik Niggli – IT Service Technician & Customer Success Manager in Bern">
+    <meta name="keywords" content="Portfolio, IT, Dominik Niggli, Bern, Customer Success, Apple">
     <meta name="author" content="Dominik Niggli">
-    <meta property="og:title" content="Mein Portfolio">
-    <meta property="og:description" content="Portfolio - Erfahren Sie mehr über meine Fähigkeiten und Projekte">
+    <meta property="og:title" content="Portfolio – Dominik Niggli">
+    <meta property="og:description" content="IT-Fachmann mit kaufmännischem Hintergrund aus Bern">
     <meta property="og:type" content="website">
 
-    <title>Portfolio - Dominik Niggli</title>
+    <title>Portfolio – Dominik Niggli</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%23007BFF'>D</text></svg>">
 </head>
@@ -24,11 +24,12 @@
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">Über mich</a></li>
+                <li><a href="#experience" class="nav-link">Berufserfahrung</a></li>
+                <li><a href="#education" class="nav-link">Ausbildung</a></li>
                 <li><a href="#skills" class="nav-link">Fähigkeiten</a></li>
-                <li><a href="#projects" class="nav-link">Projekte</a></li>
                 <li><a href="#contact" class="nav-link">Kontakt</a></li>
             </ul>
-            <button class="hamburger">
+            <button class="hamburger" aria-label="Menü öffnen">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -36,15 +37,17 @@
         </nav>
     </header>
 
-    <!-- Main Content -->
     <main>
         <!-- Hero Section -->
         <section id="home" class="hero">
             <div class="hero-content">
-                <h1 class="hero-title">Hallo, ich bin Dominik Niggli</h1>
-                <p class="hero-subtitle">Entwickler & Web-Designer</p>
-                <p class="hero-description">Ich schaffe elegante und funktionale digitale Lösungen</p>
-                <a href="#contact" class="btn btn-primary">Kontaktieren Sie mich</a>
+                <h1 class="hero-title">Dominik Niggli</h1>
+                <p class="hero-subtitle">IT Service Technician &amp; Customer Success Manager</p>
+                <p class="hero-description">Informatikbegeisterter Kaufmann mit schneller Auffassungsgabe – Bern, Schweiz</p>
+                <div class="hero-buttons">
+                    <a href="#experience" class="btn btn-primary">Berufserfahrung</a>
+                    <a href="#contact" class="btn btn-outline">Kontakt</a>
+                </div>
             </div>
         </section>
 
@@ -53,22 +56,45 @@
             <div class="container">
                 <h2 class="section-title">Über mich</h2>
                 <div class="about-content">
-                    <div class="about-text">
-                        <p>
-                            Ich bin ein leidenschaftlicher Entwickler mit Erfahrung in der Erstellung von modernen Webanwendungen.
-                            Mein Fokus liegt auf benutzerfreundliches Design und sauberer Code.
-                        </p>
-                        <p>
-                            Mit meiner Leidenschaft für Technologie und kontinuierlichem Lernen,
-                            liefere ich hochwertige Lösungen, die Ihre Anforderungen übertreffen.
-                        </p>
-                        <a href="#contact" class="btn btn-secondary">Mehr über meine Arbeit</a>
-                    </div>
                     <div class="about-image">
                         <div class="placeholder-image">
                             <span>👤</span>
                         </div>
                     </div>
+                    <div class="about-text">
+                        <p>
+                            Ich bin Dominik Niggli, geboren am 21. August 1995 in Deitingen/SO.
+                            Derzeit lebe und arbeite ich in Bern, wo ich als <strong>IT Service Technician bei ICX GmbH</strong>
+                            und als <strong>Customer Success Manager bei Open Circle AG</strong> tätig bin.
+                        </p>
+                        <p>
+                            Mit meinem Hintergrund als ausgebildeter Kaufmann und dem laufenden
+                            <strong>Bachelor-Studium in Informatik</strong> an der Berner Fachhochschule
+                            bringe ich eine einzigartige Kombination aus technischem Know-how und
+                            betriebswirtschaftlichem Denken mit.
+                        </p>
+                        <a href="#contact" class="btn btn-secondary">Kontakt aufnehmen</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience">
+            <div class="container">
+                <h2 class="section-title">Berufserfahrung</h2>
+                <div class="timeline">
+                    <p class="timeline-placeholder">Berufserfahrung wird hinzugefügt...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education">
+            <div class="container">
+                <h2 class="section-title">Ausbildung</h2>
+                <div class="timeline">
+                    <p class="timeline-placeholder">Ausbildungsweg wird hinzugefügt...</p>
                 </div>
             </div>
         </section>
@@ -102,62 +128,6 @@
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <div class="container">
-                <h2 class="section-title">Ausgewählte Projekte</h2>
-                <div class="projects-grid">
-                    <article class="project-card">
-                        <div class="project-image">
-                            <div class="placeholder-project">Projekt 1</div>
-                        </div>
-                        <div class="project-content">
-                            <h3>E-Commerce Website</h3>
-                            <p>Eine vollständige E-Commerce-Lösung mit React und Node.js</p>
-                            <div class="project-tags">
-                                <span class="tag">React</span>
-                                <span class="tag">Node.js</span>
-                                <span class="tag">MongoDB</span>
-                            </div>
-                            <a href="#" class="btn btn-small">Mehr erfahren</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-image">
-                            <div class="placeholder-project">Projekt 2</div>
-                        </div>
-                        <div class="project-content">
-                            <h3>Task Management App</h3>
-                            <p>Eine kollaborative Anwendung zur Aufgabenverwaltung</p>
-                            <div class="project-tags">
-                                <span class="tag">Vue.js</span>
-                                <span class="tag">Firebase</span>
-                                <span class="tag">PWA</span>
-                            </div>
-                            <a href="#" class="btn btn-small">Mehr erfahren</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-image">
-                            <div class="placeholder-project">Projekt 3</div>
-                        </div>
-                        <div class="project-content">
-                            <h3>Portfolio Website</h3>
-                            <p>Eine responsive Portfolio-Website mit modernem Design</p>
-                            <div class="project-tags">
-                                <span class="tag">HTML/CSS</span>
-                                <span class="tag">JavaScript</span>
-                                <span class="tag">Responsive</span>
-                            </div>
-                            <a href="#" class="btn btn-small">Mehr erfahren</a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- Contact Section -->
         <section id="contact" class="contact">
             <div class="container">
@@ -186,18 +156,17 @@
                     <div class="contact-info">
                         <div class="contact-item">
                             <h3>📧 E-Mail</h3>
-                            <p><a href="mailto:your.email@example.com">your.email@example.com</a></p>
+                            <p><a href="mailto:doni@nigglis.ch">doni@nigglis.ch</a></p>
                         </div>
                         <div class="contact-item">
                             <h3>📍 Standort</h3>
-                            <p>Schweiz</p>
+                            <p>Bern, Schweiz</p>
                         </div>
                         <div class="contact-item">
                             <h3>🔗 Sozialen Medien</h3>
                             <div class="social-links">
                                 <a href="#" class="social-link" title="GitHub">GitHub</a>
                                 <a href="#" class="social-link" title="LinkedIn">LinkedIn</a>
-                                <a href="#" class="social-link" title="Twitter">Twitter</a>
                             </div>
                         </div>
                     </div>
@@ -220,4 +189,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
