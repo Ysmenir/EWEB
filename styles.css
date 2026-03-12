@@ -516,6 +516,130 @@ main > section {
 }
 
 /* =============================================
+   EXPERIENCE & EDUCATION SECTIONS
+   ============================================= */
+
+.experience {
+    background-color: var(--light-color);
+}
+
+.education {
+    background-color: #ffffff;
+}
+
+.timeline {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding-left: var(--spacing-xl);
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--primary-dark));
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: var(--spacing-2xl);
+    padding-left: var(--spacing-2xl);
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: calc(-1 * var(--spacing-xl) - 6px);
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 2px var(--primary-color);
+    transition: transform var(--transition-base);
+}
+
+.timeline-item:hover .timeline-marker {
+    transform: scale(1.3);
+}
+
+.timeline-content {
+    background-color: #ffffff;
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-light);
+    transition: box-shadow var(--transition-base);
+}
+
+.education .timeline-content {
+    background-color: var(--light-color);
+}
+
+.timeline-item:hover .timeline-content {
+    box-shadow: var(--shadow-medium);
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.timeline-title-group h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-color);
+}
+
+.timeline-company {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    margin: 0;
+}
+
+.timeline-date {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.timeline-tasks {
+    margin-top: var(--spacing-md);
+    padding-left: var(--spacing-lg);
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.timeline-tasks li {
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.6;
+}
+
+.timeline-desc {
+    margin-top: var(--spacing-md);
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* =============================================
    CONTACT SECTION
    ============================================= */
 
