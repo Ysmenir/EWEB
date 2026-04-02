@@ -461,6 +461,34 @@ main > section {
     font-size: 0.95rem;
 }
 
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.skill-list li {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
+}
+
+.skill-list li::before {
+    content: '▸';
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
 /* =============================================
    PROJECTS SECTION
    ============================================= */
