@@ -285,6 +285,24 @@ style.textContent = `
 document.head.appendChild(style);
 
 // =============================================
+// Leaflet.js Map – Office Location Bern
+// =============================================
+
+const mapContainer = document.getElementById('map');
+if (mapContainer && typeof L !== 'undefined') {
+    const bernCoords = [46.9397, 7.3939]; // Lagerhausweg 30, 3018 Bern
+    const map = L.map('map', { scrollWheelZoom: false }).setView(bernCoords, 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
+    }).addTo(map);
+
+    const marker = L.marker(bernCoords).addTo(map);
+    marker.bindPopup('<strong>Dominik Niggli</strong><br>Lagerhausweg 30<br>3018 Bern').openPopup();
+}
+
+// =============================================
 // Print Console Message
 // =============================================
 
