@@ -328,20 +328,27 @@
 
                 <div class="contact-content">
                     <div class="contact-form-wrapper">
-                        <form class="contact-form" id="contactForm">
+                        <form class="contact-form" id="contactForm" novalidate>
                             <div class="form-group">
                                 <label for="name">Name</label>
-                                <input type="text" id="name" name="name" required>
+                                <input type="text" id="name" name="name" placeholder="Ihr Name" required>
+                                <span class="field-error" id="nameError"></span>
                             </div>
                             <div class="form-group">
                                 <label for="email">E-Mail</label>
-                                <input type="email" id="email" name="email" required>
+                                <input type="email" id="email" name="email" placeholder="ihre@email.ch" required>
+                                <span class="field-error" id="emailError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Betreff</label>
+                                <input type="text" id="subject" name="subject" placeholder="Betreff">
                             </div>
                             <div class="form-group">
                                 <label for="message">Nachricht</label>
-                                <textarea id="message" name="message" rows="5" required></textarea>
+                                <textarea id="message" name="message" rows="5" placeholder="Ihre Nachricht..." required></textarea>
+                                <span class="field-error" id="messageError"></span>
                             </div>
-                            <button type="submit" class="btn btn-primary">Senden</button>
+                            <button type="submit" class="btn btn-primary">Nachricht senden</button>
                         </form>
                     </div>
 

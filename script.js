@@ -79,71 +79,68 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // =============================================
-// Contact Form Handling
+// Contact Form Handling with Field-Level Validation
 // =============================================
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function setFieldError(inputId, errorId, message) {
+    const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
+    if (!input || !error) return;
+    if (message) {
+        input.classList.add('invalid');
+        error.textContent = message;
+    } else {
+        input.classList.remove('invalid');
+        error.textContent = '';
+    }
+}
+
+function validateField(inputId, errorId, check, message) {
+    const input = document.getElementById(inputId);
+    if (!input) return true;
+    const valid = check(input.value.trim());
+    setFieldError(inputId, errorId, valid ? '' : message);
+    return valid;
+}
+
 if (contactForm) {
+    ['name', 'email', 'message'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('blur', () => runFieldValidation(id));
+    });
+
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        const valid = [
+            validateField('name', 'nameError', v => v.length >= 2, 'Bitte geben Sie Ihren Namen ein.'),
+            validateField('email', 'emailError', v => emailRegex.test(v), 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'),
+            validateField('message', 'messageError', v => v.length >= 10, 'Die Nachricht muss mindestens 10 Zeichen lang sein.'),
+        ].every(Boolean);
 
-        // Get form data
-        const formData = new FormData(this);
-        const data = {
-            name: formData.get('name'),
-            email: formData.get('email'),
-            message: formData.get('message')
-        };
-
-        // Validate form
-        if (!validateForm(data)) {
-            showNotification('Bitte füllen Sie alle Felder aus.', 'error');
-            return;
-        }
-
-        // Simulate form submission
-        submitForm(data);
+        if (valid) submitForm(new FormData(this));
     });
 }
 
-/**
- * Validate contact form data
- * @param {Object} data - Form data
- * @returns {boolean} - Is form valid
- */
-function validateForm(data) {
-    if (!data.name || !data.email || !data.message) {
-        return false;
-    }
-
-    // Simple email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(data.email);
+function runFieldValidation(id) {
+    if (id === 'name') validateField('name', 'nameError', v => v.length >= 2, 'Bitte geben Sie Ihren Namen ein.');
+    if (id === 'email') validateField('email', 'emailError', v => emailRegex.test(v), 'Bitte geben Sie eine gültige E-Mail-Adresse ein.');
+    if (id === 'message') validateField('message', 'messageError', v => v.length >= 10, 'Die Nachricht muss mindestens 10 Zeichen lang sein.');
 }
 
-/**
- * Submit form data
- * @param {Object} data - Form data
- */
-function submitForm(data) {
+function submitForm(formData) {
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
 
-    // Disable button and show loading state
     submitBtn.disabled = true;
     submitBtn.textContent = 'Wird gesendet...';
 
-    // Simulate API call (replace with real endpoint)
     setTimeout(() => {
-        // In production, you would send data to your server here
-        console.log('Form submitted:', data);
-
-        // Show success message
+        console.log('Form submitted:', Object.fromEntries(formData));
         showNotification('Vielen Dank! Ihre Nachricht wurde gesendet.', 'success');
-
-        // Reset form
         contactForm.reset();
-
-        // Restore button
+        ['name', 'email', 'message'].forEach(id => setFieldError(id, id + 'Error', ''));
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
     }, 1500);
