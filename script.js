@@ -216,27 +216,22 @@ function showNotification(message, type = 'info') {
 }
 
 // =============================================
-// Intersection Observer for Animations
+// Intersection Observer for Scroll Animations
 // =============================================
 
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver(function (entries) {
+const animateObserver = new IntersectionObserver(function (entries) {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
-            observer.unobserve(entry.target);
+            entry.target.classList.add('animate-visible');
+            animateObserver.unobserve(entry.target);
         }
     });
-}, observerOptions);
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-// Observe skill cards and project cards
-document.querySelectorAll('.skill-card, .project-card').forEach(card => {
-    card.style.opacity = '0';
-    observer.observe(card);
+document.querySelectorAll('.skill-card, .timeline-item').forEach((el, i) => {
+    el.classList.add('animate-hidden');
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    animateObserver.observe(el);
 });
 
 // =============================================
