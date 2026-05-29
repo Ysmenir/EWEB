@@ -280,18 +280,112 @@ document.head.appendChild(style);
 // Leaflet.js Map – Office Location Bern
 // =============================================
 
+const BERN_COORDS = [46.9397, 7.3939]; // Lagerhausweg 30, 3018 Bern
+let map = null;
+let routeLayer = null;
+let startMarker = null;
+
 const mapContainer = document.getElementById('map');
 if (mapContainer && typeof L !== 'undefined') {
-    const bernCoords = [46.9397, 7.3939]; // Lagerhausweg 30, 3018 Bern
-    const map = L.map('map', { scrollWheelZoom: false }).setView(bernCoords, 15);
+    map = L.map('map', { scrollWheelZoom: false }).setView(BERN_COORDS, 15);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
     }).addTo(map);
 
-    const marker = L.marker(bernCoords).addTo(map);
-    marker.bindPopup('<strong>Dominik Niggli</strong><br>Lagerhausweg 30<br>3018 Bern').openPopup();
+    L.marker(BERN_COORDS).addTo(map)
+        .bindPopup('<strong>Dominik Niggli</strong><br>Lagerhausweg 30<br>3018 Bern')
+        .openPopup();
+}
+
+// =============================================
+// Route Search – Nominatim geocoding + OSRM routing
+// =============================================
+
+const routeBtn = document.getElementById('routeBtn');
+const routeStartInput = document.getElementById('routeStart');
+const routeInfo = document.getElementById('routeInfo');
+
+function setRouteInfo(text, type) {
+    routeInfo.textContent = text;
+    routeInfo.className = 'route-info' + (type ? ' ' + type : '');
+}
+
+async function calculateRoute() {
+    const address = routeStartInput.value.trim();
+    if (!address) return;
+
+    routeBtn.disabled = true;
+    routeBtn.textContent = '…';
+    setRouteInfo('', '');
+
+    try {
+        // 1. Geocode start address via Nominatim
+        const geoRes = await fetch(
+            'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
+            encodeURIComponent(address),
+            { headers: { 'Accept-Language': 'de' } }
+        );
+        const geoData = await geoRes.json();
+
+        if (!geoData.length) {
+            setRouteInfo('Adresse nicht gefunden. Bitte präzisieren Sie die Eingabe.', 'error');
+            return;
+        }
+
+        const startLat = parseFloat(geoData[0].lat);
+        const startLon = parseFloat(geoData[0].lon);
+
+        // 2. Calculate route via OSRM
+        const osrmRes = await fetch(
+            `https://router.project-osrm.org/route/v1/driving/` +
+            `${startLon},${startLat};${BERN_COORDS[1]},${BERN_COORDS[0]}` +
+            `?overview=full&geometries=geojson`
+        );
+        const osrmData = await osrmRes.json();
+
+        if (osrmData.code !== 'Ok' || !osrmData.routes.length) {
+            setRouteInfo('Route konnte nicht berechnet werden.', 'error');
+            return;
+        }
+
+        const route = osrmData.routes[0];
+        const distKm = (route.distance / 1000).toFixed(1);
+        const durationMin = Math.round(route.duration / 60);
+        const hours = Math.floor(durationMin / 60);
+        const mins = durationMin % 60;
+        const durationText = hours > 0 ? `${hours} Std. ${mins} Min.` : `${mins} Min.`;
+
+        // 3. Clear previous route and markers
+        if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
+        if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
+
+        // 4. Draw route polyline
+        routeLayer = L.geoJSON(route.geometry, {
+            style: { color: '#007BFF', weight: 5, opacity: 0.8 }
+        }).addTo(map);
+
+        // 5. Add start marker
+        const label = geoData[0].display_name.split(',').slice(0, 2).join(', ');
+        startMarker = L.marker([startLat, startLon]).addTo(map)
+            .bindPopup(`<strong>Start</strong><br>${label}`);
+
+        map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
+
+        setRouteInfo(`${distKm} km · ca. ${durationText} Fahrzeit`, 'success');
+
+    } catch {
+        setRouteInfo('Verbindungsfehler. Bitte erneut versuchen.', 'error');
+    } finally {
+        routeBtn.disabled = false;
+        routeBtn.textContent = 'Route';
+    }
+}
+
+if (routeBtn) {
+    routeBtn.addEventListener('click', calculateRoute);
+    routeStartInput.addEventListener('keydown', e => { if (e.key === 'Enter') calculateRoute(); });
 }
 
 // =============================================
