@@ -1169,6 +1169,10 @@ main > section {
         background-color: #161c27;
     }
 
+    .education {
+        background-color: #121212;
+    }
+
     .about-details,
     .skill-card,
     .timeline-content,
