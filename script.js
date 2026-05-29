@@ -1,7 +1,21 @@
-/**
- * Portfolio Website - JavaScript
- * Handles interactivity and functionality
- */
+// =============================================
+// EmailJS Configuration
+// Fill these in after setting up emailjs.com:
+//   1. Create a free account at emailjs.com
+//   2. Add an Email Service (Gmail, Outlook, …) → copy the Service ID
+//   3. Create a Template with variables:
+//        {{from_name}}, {{from_email}}, {{subject}}, {{message}}
+//      Set "To Email" to dominik.niggli@students.bfh.ch → copy the Template ID
+//   4. Go to Account → General → copy the Public Key
+// =============================================
+
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+
+if (typeof emailjs !== 'undefined') {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
 
 // =============================================
 // DOM Elements
@@ -134,22 +148,34 @@ function submitForm(formData) {
     const originalText = submitBtn.textContent;
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Wird gesendet...';
+    submitBtn.textContent = 'Wird gesendet…';
 
-    setTimeout(() => {
-        console.log('Form submitted:', Object.fromEntries(formData));
-        showNotification('Vielen Dank! Ihre Nachricht wurde gesendet.', 'success');
-        contactForm.reset();
-        ['name', 'email', 'message'].forEach(id => setFieldError(id, id + 'Error', ''));
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-    }, 1500);
+    const templateParams = {
+        from_name:  formData.get('name'),
+        from_email: formData.get('email'),
+        subject:    formData.get('subject') || '(kein Betreff)',
+        message:    formData.get('message'),
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(() => {
+            showNotification('Vielen Dank! Ihre Nachricht wurde gesendet.', 'success');
+            contactForm.reset();
+            ['name', 'email', 'message'].forEach(id => setFieldError(id, id + 'Error', ''));
+        })
+        .catch(() => {
+            showNotification('Fehler beim Senden. Bitte versuchen Sie es erneut.', 'error');
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        });
 }
 
 /**
  * Show notification message
  * @param {string} message - Message text
- * @param {string} type - Message type (success, error, info)
+ * @param {string} type - Message type (success, error, info)Use
  */
 function showNotification(message, type = 'info') {
     // Create notification element
@@ -269,7 +295,7 @@ style.textContent = `
     .nav-link.active {
         color: var(--primary-color);
     }
-    
+
     .nav-link.active::after {
         width: 100%;
     }
