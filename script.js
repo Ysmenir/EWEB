@@ -151,10 +151,10 @@ function submitForm(formData) {
     submitBtn.textContent = 'Wird gesendet…';
 
     const templateParams = {
-        from_name:  formData.get('name'),
-        from_email: formData.get('email'),
-        subject:    formData.get('subject') || '(kein Betreff)',
-        message:    formData.get('message'),
+        name:    formData.get('name'),
+        email:   formData.get('email'),
+        time:    new Date().toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }),
+        message: formData.get('message'),
     };
 
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
