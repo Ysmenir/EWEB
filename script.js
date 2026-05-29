@@ -9,9 +9,9 @@
 //   4. Go to Account → General → copy the Public Key
 // =============================================
 
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = '__EMAILJS_PUBLIC_KEY__';
+const EMAILJS_SERVICE_ID  = '__EMAILJS_SERVICE_ID__';
+const EMAILJS_TEMPLATE_ID = '__EMAILJS_TEMPLATE_ID__';
 
 if (typeof emailjs !== 'undefined') {
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
@@ -163,8 +163,9 @@ function submitForm(formData) {
             contactForm.reset();
             ['name', 'email', 'message'].forEach(id => setFieldError(id, id + 'Error', ''));
         })
-        .catch(() => {
-            showNotification('Fehler beim Senden. Bitte versuchen Sie es erneut.', 'error');
+        .catch((err) => {
+            console.error('EmailJS error:', err);
+            showNotification('Fehler beim Senden (' + (err?.status || '?') + '): ' + (err?.text || 'Bitte erneut versuchen.'), 'error');
         })
         .finally(() => {
             submitBtn.disabled = false;
