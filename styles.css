@@ -765,6 +765,19 @@ main > section {
     line-height: 1.5;
 }
 
+.route-appointment-note {
+    margin-top: var(--spacing-md);
+    margin-bottom: 0;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--primary-light);
+    border-radius: var(--border-radius-sm);
+    border-left: 3px solid var(--primary-color);
+    max-width: unset;
+}
+
 .route-info.success {
     background-color: #d6f0e0;
     color: #12572e;          /* 7.2:1 on its background */
